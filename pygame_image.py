@@ -15,10 +15,12 @@ def main():
 
     dis_img=pg.image.load(("fig/3.png"))
     dis_img=pg.transform.flip(dis_img,True,False)
+    mv_img=dis_img.get_rect()
+    # mv_img.center=300,200
     x=0
     while True:
         x=tmr
-        if x>3200:
+        if x>=3200:
             tmr=0
         for event in pg.event.get():
             if event.type == pg.QUIT: return
