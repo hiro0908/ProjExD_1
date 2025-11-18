@@ -7,18 +7,19 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 def main():
     pg.display.set_caption("はばたけ！こうかとん")
-    screen = pg.display.set_mode((1600, 900))
+    screen = pg.display.set_mode((800, 600))
     clock  = pg.time.Clock()
     bg_img = pg.image.load("fig/pg_bg.jpg")
     tmr = 0
 
     dis_img=pg.image.load(("fig/3.png"))
     dis_img=pg.transform.flip(dis_img,True,False)
+    x=0
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: return
 
-        screen.blit(bg_img, [0, 0])
+        screen.blit(bg_img, [x, 0])
         screen.blit(dis_img,[300,200])
         pg.display.update()
         tmr += 1        
