@@ -20,13 +20,14 @@ def main():
 
 
     x=0
+    mvx=-1
     while True:
         x=tmr
         if x>=3200:
             tmr=0
         for event in pg.event.get():
             if event.type == pg.QUIT: return
-        mvx=0
+        # mvx=0
         mvy=0
         
         key_lst=pg.key.get_pressed()
@@ -42,10 +43,11 @@ def main():
         if key_lst[pg.K_LEFT]:
             mvx=-1
             # mv_img.move_ip((-1,0))
-        if (not key_lst[pg.K_UP] or not key_lst[pg.K_DOWN] or not key_lst[pg.K_LEFT]) and not key_lst[pg.K_RIGHT]:
+        # if (not key_lst[pg.K_UP] or not key_lst[pg.K_DOWN] or not key_lst[pg.K_LEFT]) and not key_lst[pg.K_RIGHT]:
             # mv_img.move_ip((-1,0))
-            mvx=-1
+            # mvx=-1
         mv_img.move_ip((mvx,mvy))
+        mvx=-1
 
         screen.blit(bg_img, [-x, 0])
         screen.blit(bg_img2,[-x+1600,0])
