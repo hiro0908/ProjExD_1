@@ -17,6 +17,8 @@ def main():
     dis_img=pg.transform.flip(dis_img,True,False)
     mv_img=dis_img.get_rect()
     mv_img.center=300,200
+
+
     x=0
     while True:
         x=tmr
@@ -24,11 +26,21 @@ def main():
             tmr=0
         for event in pg.event.get():
             if event.type == pg.QUIT: return
+        
+        # key_lst=pg.key.get_pressed()
+        # if key_lst[pg.K_UP]:
+        #     mv_img.move_ip((0,-1))
+        # if key_lst[pg.K_DOWN]:
+        #     mv_img.move_ip((0,1))
+        # if key_lst[pg.K_RIGHT]:
+        #     mv_img.move_ip((1,0))
+        # if key_lst[pg.K_LEFT]:
+        #     mv_img.move_ip((-1,0))
 
         screen.blit(bg_img, [-x, 0])
         screen.blit(bg_img2,[-x+1600,0])
         screen.blit(bg_img, [-x+3200, 0])    
-        screen.blit(dis_img,[300,200])
+        screen.blit(dis_img,mv_img)
         pg.display.update()
         tmr += 1        
         clock.tick(200)
