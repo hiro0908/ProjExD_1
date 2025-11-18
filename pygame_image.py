@@ -17,6 +17,8 @@ def main():
     dis_img=pg.transform.flip(dis_img,True,False)
     mv_img=dis_img.get_rect()
     mv_img.center=300,200
+    mvx=0
+    mvy=0
 
 
     x=0
@@ -36,6 +38,9 @@ def main():
             mv_img.move_ip((1,0))
         if key_lst[pg.K_LEFT]:
             mv_img.move_ip((-1,0))
+        if not key_lst[pg.K_UP] or not key_lst[pg.K_DOWN] or not key_lst[pg.K_LEFT] or not key_lst[pg.K_RIGHT]:
+            mv_img.move_ip((-1,0))
+        # mv_img.move_ip((mvx,mvy))
 
         screen.blit(bg_img, [-x, 0])
         screen.blit(bg_img2,[-x+1600,0])
