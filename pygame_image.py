@@ -10,8 +10,7 @@ def main():
     screen = pg.display.set_mode((800, 600))
     clock  = pg.time.Clock()
     bg_img = pg.image.load("fig/pg_bg.jpg")
-    bg_img2 = pg.image.load("fig/pg_bg.jpg")
-    bg_img2=pg.transform.flip(bg_img2,True,False)
+    bg_img2=pg.transform.flip(bg_img,True,False)
     tmr = 0
 
     dis_img=pg.image.load(("fig/3.png"))
@@ -19,13 +18,14 @@ def main():
     x=0
     while True:
         x=tmr
-        # if x<=-1600:
-        #     x=0
+        if x>3200:
+            tmr=0
         for event in pg.event.get():
             if event.type == pg.QUIT: return
 
         screen.blit(bg_img, [-x, 0])
         screen.blit(bg_img2,[-x+1600,0])
+        screen.blit(bg_img, [-x+3200, 0])    
         screen.blit(dis_img,[300,200])
         pg.display.update()
         tmr += 1        
