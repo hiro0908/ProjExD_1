@@ -19,7 +19,7 @@ def main():
             if event.type == pg.QUIT: return
 
         screen.blit(bg_img, [0, 0])
-        # screen.blit(dis_img,[300,200])
+        screen.blit(dis_img,[300,200])
         pg.display.update()
         tmr += 1        
         clock.tick(10)
