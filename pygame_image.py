@@ -38,7 +38,7 @@ def main():
             mv_img.move_ip((1,0))
         if key_lst[pg.K_LEFT]:
             mv_img.move_ip((-1,0))
-        if not key_lst[pg.K_UP] or not key_lst[pg.K_DOWN] or not key_lst[pg.K_LEFT] or not key_lst[pg.K_RIGHT]:
+        if (not key_lst[pg.K_UP] or not key_lst[pg.K_DOWN] or not key_lst[pg.K_LEFT]) and not key_lst[pg.K_RIGHT]:
             mv_img.move_ip((-1,0))
         # mv_img.move_ip((mvx,mvy))
 
