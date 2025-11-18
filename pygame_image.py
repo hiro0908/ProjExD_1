@@ -16,14 +16,14 @@ def main():
     dis_img=pg.transform.flip(dis_img,True,False)
     x=0
     while True:
-        x-=2
-        if x<=-800:
+        x=tmr
+        if x<=-1600:
             x=0
         for event in pg.event.get():
             if event.type == pg.QUIT: return
 
-        screen.blit(bg_img, [x, 0])
-        screen.blit(bg_img,[x+800,0])
+        screen.blit(bg_img, [-x, 0])
+        screen.blit(bg_img,[-x+1600,0])
         screen.blit(dis_img,[300,200])
         pg.display.update()
         tmr += 1        
